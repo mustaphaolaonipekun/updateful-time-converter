@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Time Zone Converter</title>
+    <style>
+      .timeconverters {
+        margin-top: 300px;
+        /* text-align: center; */
+        text-align: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+      }
+
+      h1 {
+        color: blue;
+        padding: 5px;
+        margin: 20px;
+      }
+      input,
+      select {
+        width: 250px;
+        padding: 10px;
+        font-size: 16px;
+        color: blue;
+        border: 0.5px solid rgb(64, 64, 229);
+      }
+
+      .locals {
+        display: flex;
+        gap: 20px;
+        margin-top: 10px;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="timeconverters">
+      <h1>Updateful nigeria Time Zone Converter</h1>
+      <div class="locals">
+        <div>
+          <!-- <input id="local" readonly> -->
+          <select id="times">
+            <option value="Africa/Lagos">Nigeria (Africa/Lagos)</option>
+          </select>
+        </div>
+        <!-- Local time input -->
+        <input id="localTime" />
+      </div>
+
+        <div class="locals">
+          <div>
+            <!-- Time zone selector -->
+            <select id="timezone">
+              <option value="Europe/London">England (Europe/London)</option>
+              <option value="Africa/Lagos">Nigeria (Africa/Lagos)</option>
+              <option value="America/New_York">USA (New York)</option>
+              <option value="Asia/Dubai">UAE (Dubai)</option>
+              <option value="Asia/Tokyo">Japan (Tokyo)</option>
+            </select>
+          </div>
+          <!-- Converted time input -->
+          <input id="convertedTime" />
+        </div>
+      
+    </div>
+
+    <script>
+      const localTimeInput = document.getElementById("localTime");
+      const convertedTimeInput = document.getElementById("convertedTime");
+      const timezoneSelect = document.getElementById("timezone");
+
+      // Update local time input with system time
+      function updateLocalTime() {
+        const now = new Date();
+        localTimeInput.value = now.toLocaleTimeString();
+        updateConvertedTime();
+      }
+
+      // Convert local time to selected timezone
+      function updateConvertedTime() {
+        //   if (!localTimeInput.value) return;
+
+        const [hours, minutes] = localTimeInput.value;
+        const localDate = new Date();
+        //   localDate.setHours(hours, minutes, 0, 0);
+
+        const targetZone = timezoneSelect.value;
+        const options = {
+          hour: "2-digit",
+          minute: "2-digit",
+          timeZone: targetZone,
+        };
+
+        convertedTimeInput.value = localDate.toLocaleTimeString(
+          "en-GB",
+          options
+        );
+      }
+
+      // Event listeners
+      setInterval(updateLocalTime, 1000); // keep local time ticking
+      // localTimeInput.addEventListener("input", updateConvertedTime);
+      // timezoneSelect.addEventListener("change", updateConvertedTime);
+
+      // Initialize
+      updateLocalTime();
+    </script>
+  </body>
+</html>
